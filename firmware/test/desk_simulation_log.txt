@@ -1,0 +1,10 @@
+Desk simulation of firmware/AutoWatering/AutoWatering.ino on a PC with Arduino stubs (not hardware). Run 20 December 2026.
+
+T-02 dry soil 720:      pump=1 relay=1
+T-03 wet soil 350:      pump=0 relay=0
+T-07 M then P1:         auto=0 pump=1
+T-07 P0 (no newline):   pump=0
+T-07 A, soil 720:       auto=1 pump=1
+Status lines sent to the app:
+S,720,600,1,1,
+S,720,600,1,1,
