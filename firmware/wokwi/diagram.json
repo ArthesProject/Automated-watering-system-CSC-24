@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "author": "Team D003 Jyrgalchiki",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "soil",
+      "top": -140,
+      "left": -40,
+      "attrs": {
+        "travelLength": "30",
+        "label": "Soil moisture sensor (A0)"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "water",
+      "top": -150,
+      "left": 230,
+      "attrs": {
+        "label": "Water level sensor (A1)"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 230,
+      "left": 340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 300,
+      "left": 520,
+      "rotate": 0,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pump",
+      "top": 250,
+      "left": 610,
+      "attrs": {
+        "color": "blue",
+        "label": "PUMP"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:A0",
+      "soil:SIG",
+      "orange",
+      []
+    ],
+    [
+      "uno:5V",
+      "soil:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.2",
+      "soil:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:A1",
+      "water:SIG",
+      "yellow",
+      []
+    ],
+    [
+      "uno:5V",
+      "water:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.2",
+      "water:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:6",
+      "relay:IN",
+      "green",
+      []
+    ],
+    [
+      "uno:5V",
+      "relay:VCC",
+      "red",
+      []
+    ],
+    [
+      "uno:GND.1",
+      "relay:GND",
+      "black",
+      []
+    ],
+    [
+      "uno:5V",
+      "relay:COM",
+      "red",
+      []
+    ],
+    [
+      "relay:NO",
+      "r1:1",
+      "purple",
+      []
+    ],
+    [
+      "r1:2",
+      "pump:A",
+      "purple",
+      []
+    ],
+    [
+      "pump:C",
+      "uno:GND.3",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

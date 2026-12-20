@@ -1,0 +1,37 @@
+Wokwi simulation of AutoWatering.ino (Arduino Uno), 20 December 2026.
+Simulation build: Bluetooth port replaced by the USB serial port (Wokwi has no HC-05);
+soil sensor = slide potentiometer on A0, water level sensor = potentiometer on A1,
+relay module on D6, LED behind the relay NO contact stands for the pump.
+Status lines and commands from the Serial Monitor; repeated identical lines collapsed (xN).
+
+S,0,0,1,0,  (x17)
+S,845,0,1,1,  (x11)
+S,673,0,1,1,  (x11)
+S,653,0,1,1,  (x16)
+S,385,0,1,0,  (x12)
+S,385,765,1,0,  (x10)
+S,385,368,1,0,  (x11)
+Received command: M
+Manual mode enabled
+S,385,368,0,0,  (x2)
+Received command: P1
+Pump ON
+S,385,368,0,1,  (x14)
+Received command: P0
+Pump OFF
+S,385,368,0,0,  (x2)
+Received command: P1
+Pump ON
+S,385,368,0,1,  (x2)
+Received command: P0
+Pump OFF
+S,385,368,0,0,  (x11)
+Received command: P1
+Pump ON
+S,385,368,0,1,  (x2)
+Received command: P0
+Pump OFF
+S,385,368,0,0,  (x2)
+Received command: A
+Automatic mode enabled
+S,385,368,1,0,  (x25)
