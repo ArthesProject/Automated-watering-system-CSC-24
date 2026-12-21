@@ -1,0 +1,13 @@
+# Arduino / build
+build/
+*.hex
+*.elf
+firmware/test/sim
+firmware/test/sim.exe
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
