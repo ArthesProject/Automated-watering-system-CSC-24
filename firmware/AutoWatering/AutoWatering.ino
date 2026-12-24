@@ -19,8 +19,8 @@ const unsigned long CONTROL_MS = 500;
 const unsigned long REPORT_MS = 1000;
 const unsigned long COMMAND_TIMEOUT = 100;
 
-// Change to false if your relay is active LOW.
-const bool RELAY_ACTIVE_HIGH = true;
+// JQC-3FF-S-Z relay in this build is active LOW; use true only for active-high modules.
+const bool RELAY_ACTIVE_HIGH = false;
 
 // SYSTEM STATE
 bool autoMode = true;
