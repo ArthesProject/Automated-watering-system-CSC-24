@@ -3,7 +3,7 @@
 ![Arduino UNO](https://img.shields.io/badge/Arduino-UNO%20R3-00979D?logo=arduino&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-MIT%20App%20Inventor-3DDC84?logo=android&logoColor=white)
 ![Bluetooth](https://img.shields.io/badge/Bluetooth-HC--05-0082FC?logo=bluetooth&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-7%20pass%20%7C%201%20inconclusive%20%7C%204%20planned-yellow)
+![Tests](https://img.shields.io/badge/tests-8%20pass%20%7C%204%20fail-yellow)
 ![Report](https://img.shields.io/badge/report-CSC__24__D003.pdf-red)
 
 Автоматическая система полива растений на Arduino UNO с Android-приложением.
@@ -107,19 +107,16 @@ STATUS: S,702,350,1,1,
 
 ## Тесты
 
-12 тестов с числовыми критериями (глава 7 отчёта). У каждого статуса указан тип проверки.
+12 тестов с числовыми критериями (глава 7 отчёта), физические тесты — 24 декабря 2026.
 
 | Статус | Тесты | Сколько |
 |---|---|---|
-| ✅ Pass — limited physical test | T-11: реле включало насос, вода шла в стакан | 1 |
-| ✅ Pass — simulation | T-02 (720 > 440, +280), T-03 (350 < 440, −90) | 2 |
-| ✅ Pass — code verification | T-01 (0–1023, порог 440), T-07 (4/4 команды) | 2 |
-| ✅ Pass — code calculation | T-08 (500 мс → 2 Гц, 120/мин) | 1 |
-| ✅ Pass — calculation and wiring review | T-10 (делитель → 3,33 В) | 1 |
-| ⚠️ Inconclusive | T-12: показания не записаны | 1 |
-| ⏳ Not tested | T-04, T-05, T-06, T-09 | 4 |
+| ✅ Pass — physical | T-01, T-02, T-03 (3 почвы: сухая 523–634 → насос вкл., влажная 265–418 → выкл.), T-09 (≤ 2 с, ср. 1,48 с) | 4 |
+| ✅ Pass — limited physical | T-11: реле включало насос, вода шла в стакан | 1 |
+| ✅ Pass — code / calculation | T-07 (4/4 команды), T-08 (2 Гц), T-10 (3,33 В) | 3 |
+| ❌ Fail — physical | T-04 (уровень воды 152–164), T-05 (4/6), T-06 (2/3 на 5 м), T-12 | 4 |
 
-Подробно, с ранними неудачными прогонами T-07 и T-10: [docs/testing.md](docs/testing.md).
+Подробно: [docs/testing.md](docs/testing.md), все цифры — [docs/test_log.md](docs/test_log.md).
 
 Проверка логики на ПК (тесты T-02, T-03):
 
@@ -170,8 +167,8 @@ g++ -std=c++17 -I. desk_simulation.cpp -o sim && ./sim
 6. ✅ Отчёт по проекту
 7. ✅ Сборка схемы на железе и проверка реле с насосом на воде (тестовый скетч, T-11)
 8. ✅ Отчёт по шаблону преподавателя (38 стр.): числовые критерии тестов, рисунки с кодом, разбор скетча уровня воды
-9. ⏳ Запуск итоговой прошивки на собранной схеме (реле на D6) и запись показаний датчиков
-10. ⏳ Тесты на железе T-01, T-04, T-05, T-06, T-09 и повтор T-12 с записью значений
+9. ✅ Физические тесты 24 декабря: 8 Pass, 4 Fail
+10. ⏳ Исправить датчик уровня воды, дальность Bluetooth и тестовый скетч, повторить T-04, T-05, T-06, T-12
 11. ⏳ Защита от работы насоса без воды по датчику уровня
 
 ## Возможные улучшения (предложены, не реализованы)
